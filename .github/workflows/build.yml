@@ -32,6 +32,14 @@ jobs:
         run: |
           sdkmanager "platforms;android-37.0" "build-tools;37.0.0"
 
+      - name: Configure Gradle memory
+        run: |
+          cat <<EOF > gradle.properties
+          org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8
+          kotlin.daemon.jvm.options=-Xmx2g
+          org.gradle.workers.max=2
+          EOF
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
